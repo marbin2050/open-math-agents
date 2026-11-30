@@ -1,0 +1,47 @@
+k,n,method
+303,1843,ascending odd-index scan
+305,50257,ascending odd-index scan
+307,551,ascending odd-index scan
+309,6711271,bounded factor candidate
+311,1737,ascending odd-index scan
+315,13208491,bounded factor candidate
+317,37677,ascending odd-index scan
+319,1841843,ascending odd-index scan
+321,287419,ascending odd-index scan
+323,11845,ascending odd-index scan
+325,391,ascending odd-index scan
+327,995,ascending odd-index scan
+329,1719,ascending odd-index scan
+331,3293,ascending odd-index scan
+333,2665,ascending odd-index scan
+335,156687119,factor candidate
+337,1855,ascending odd-index scan
+341,18871,ascending odd-index scan
+343,660745,ascending odd-index scan
+345,1169,ascending odd-index scan
+347,441,ascending odd-index scan
+349,4301,ascending odd-index scan
+351,4543,ascending odd-index scan
+353,8625,ascending odd-index scan
+355,3043,ascending odd-index scan
+357,14167,ascending odd-index scan
+359,1479,ascending odd-index scan
+361,2135124328050410427293395682167,bounded factor candidate
+365,28699,ascending odd-index scan
+367,1195,ascending odd-index scan
+369,44677292179,three-prime CRT
+371,897,ascending odd-index scan
+373,545737,ascending odd-index scan
+375,377,ascending odd-index scan
+377,415,ascending odd-index scan
+379,2249279,bounded factor candidate
+381,82161503,bounded factor candidate
+383,765,ascending odd-index scan
+385,2773,ascending odd-index scan
+387,2849,ascending odd-index scan
+389,195447,ascending odd-index scan
+391,1217904713575175336051193901799763675090163,bounded factor candidate
+393,2065,ascending odd-index scan
+395,1243,ascending odd-index scan
+397,14975,ascending odd-index scan
+399,409979,ascending odd-index scan
