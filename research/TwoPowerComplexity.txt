@@ -1,0 +1,137 @@
+Local research note, 2026-11-30
+Contributor: GitHub marbin2050, with assistance from Codex.
+Problem: Mathoverflow75792.complexity_two_pow
+
+The registered function is ordinary integer complexity: the minimum number of
+ones in a formula using addition and multiplication, without subtraction or
+reuse of previously computed subexpressions. Write C(n)=complexity(2^n), n>0.
+The exact registered Reachable predicate, not a replacement expression model,
+is used throughout TwoPowerComplexity.lean.
+
+Existing state and attribution
+
+The original question is discussed in Harry Altman's MathOverflow answer:
+https://mathoverflow.net/a/75792
+
+Qizheng He, Improved Algorithms for Integer Complexity, arXiv:2308.10301v2,
+Appendix A.1 reports equality C(n)=2n through n=126. This is published numerical
+evidence, not a Lean theorem assumed or replayed by our file:
+https://arxiv.org/html/2308.10301v2#A1
+
+The inspected current author repository still lists the powers-of-two question
+as open and says a significantly larger range needs u256 and more memory:
+https://github.com/hqztrue/integer_complexity
+Its README mentions a 2026 paper about Horner's rule but provides no arXiv
+identifier for it. No newer published exponent range was found in this focused
+search. This is not an exhaustive negative bibliographic claim.
+
+The 2026 estimates of Konyagin and Oganesyan concern general upper bounds and
+an almost-all lower bound. An almost-all assertion does not give a lower bound
+on the density-zero sequence of powers of two:
+https://arxiv.org/abs/2603.20876
+
+PR #137456 by perturbedmuffin already isolates the finite base through 126,
+eliminates a product at the first counterexample, identifies a combined
+doubling discount of at least three for an even pair, and reassociates odd
+additive children so that the remaining odd values are units or products:
+https://github.com/lefttosolve2/open-math-agents/pull/137456
+
+Size-based pruning and multiplication of repeated expressions are classical
+ingredients. In particular He, Section 3, explicitly uses a small additive
+summand cutoff; the collapse/resistance terminology is already in Iraids et al.,
+Section 5.5, and in He, Appendix A.2:
+https://arxiv.org/abs/1203.6462
+The results below are additional kernel-checked consequences relative to the
+inspected PR, with no assertion of mathematical priority.
+
+1. Exact arithmetic restrictions on cheap additive pairs
+
+The file proves from the registered constructors that Reachable(m,a) implies
+m^3 <= 3^a. This is the classical universal size bound in integer form. Hence
+if Reachable(x,a), Reachable(y,b), and a+b<2n, then
+
+    (x*y)^3 <= 3^(2n-1).
+
+Suppose also x+y=2^n and 2^r divides both positive summands. Since both are at
+least M=2^r,
+
+    x*y >= M*(2^n-M),
+
+because (x-M)*(y-M)>=0. The following necessary condition is kernel-checked:
+
+    [2^r*(2^n-2^r)]^3 <= 3^(2n-1).
+
+It is a test on the common 2-adic factor, without a floating-point logarithm or
+an assumption that n is the first counterexample. At n=127, r=7 fails this exact
+integer test. Therefore no two summands both divisible by 128 can sum to 2^127
+with a combined reachable budget below 254. This does not prove C(127)=254:
+odd pairs and pairs with smaller common powers of two remain.
+
+A weaker but simple all-n consequence is also formalized: whenever n>0 and
+
+    n <= 17*(r-1),
+
+no such cheap pair exists. The proof uses the exact comparison 3^34<2^54.
+Equivalently, a common exponent at least 1+ceil(n/17) is excluded. The sharper
+integer test above is preferable for individual exponents.
+
+Public theorem names in namespace TwoPowerComplexity:
+  reachable_cube_bound
+  additive_product_bound
+  common_two_power_sharp_necessary
+  common_two_power_necessary
+  no_cheap_common_two_power
+  no_cheap_common_128_at_127
+
+2. A single saving propagates to every later exponent
+
+Suppose r>0 and Reachable(2^r,s), with s<=2r. Put d=2r-s. For every n>=r,
+write n=q*r+t, where q=floor(n/r) and 0<=t<r. Multiplying q copies of the
+given expression and the ordinary expression for 2^t gives
+
+    C(n) <= q*s+2t,
+    C(n)+floor(n/r)*d <= 2n.
+
+The t=0 case is handled without paying an extra one for 2^0. If d>0, every
+later exponent has a strict saving. Also n<=2*r*q when n>=r, so
+
+    2*r*C(n)+d*n <= 4*r*n,
+    C(n)/n <= 2-d/(2r).
+
+Consequently the following three statements are equivalent:
+  (a) C(n)=2n for every positive n;
+  (b) equality holds at cofinally many exponents;
+  (c) for every real epsilon>0 and every N there is n>=N, n>0, with
+      (2-epsilon)*n<C(n).
+
+Because C(n)/n<=2, condition (c) is precisely the cofinal epsilon formulation
+of limsup C(n)/n=2. Lean checks that quantifier formulation, rather than using
+the Filter.limsup API. No near-optimal lower bound required by (c) is proved.
+
+Public theorem names:
+  repeated_budget
+  saving_propagates
+  strict_saving_propagates
+  uniform_slope_gap
+  cofinal_equality_iff
+  cofinal_near_optimal_iff
+  cofinal_solves_registered
+
+The last theorem has target type_of% @Mathoverflow75792.complexity_two_pow.
+It obtains the target from (b); it does not invoke the admitted root theorem.
+
+Verification and limits
+
+The pinned official module was built by the coordinator. The byte-identical
+SSD copy of TwoPowerComplexity.lean compiled with
+
+    lake env lean -DwarningAsError=true TwoPowerComplexity.lean
+
+and actual exit code 0. All thirteen printed axiom audits contain exactly
+propext, Classical.choice and Quot.sound. There are no sorry, admit,
+native_decide or custom axioms. The exponent-127 integer comparison uses
+ordinary decide +kernel. No external finite search is trusted in these lemmas.
+
+These lemmas do not settle either residual branch of #137456, give a new full
+verification range, or prove/disprove Guy's conjecture. Nothing was published,
+committed, or posted to the project desk by this executor.
