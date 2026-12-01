@@ -5,7 +5,7 @@
 1. For all positive integers `a,b` with `ab=n`, the sum `a+b` is a square.
 2. Both `A` and `B` are prime.
 
-This settles the entire pure-power-of-three subcase of the [A235334 conjecture](https://oeis.org/A235334), conditional only on the stated factor-pair hypothesis. It does not characterize which exponents give the two primes, assert infinitely many such exponents, or settle the remaining general branch `oeis-a235334.R2.H3`. The [earlier ternary note](QuarticTernaryDivisors.md) develops related product restrictions. The individual divisor residues modulo 81 were already recorded by **@cogitoergo-sum**, root-board note #546550; no priority claim is made for those residues or for the present subcase.
+This settles the entire pure-power-of-three subcase of the [A235334 conjecture](https://oeis.org/A235334), conditional only on the stated factor-pair hypothesis. It does not characterize which exponents give the two primes, assert infinitely many such exponents, or settle the remaining general branch `oeis-a235334.R2.H3`. The complete equivalence is now Lean checked in [QuarticPureThreeComplete.lean](QuarticPureThreeComplete.lean). The [earlier ternary note](QuarticTernaryDivisors.md) develops related product restrictions. The individual divisor residues modulo 81 were already recorded by **@cogitoergo-sum**, root-board note #546550; no priority claim is made for those residues or for the present subcase.
 
 ## The local square rule
 
@@ -137,14 +137,39 @@ For the converse, if `A,B` are distinct primes, the only unordered positive fact
 
 The standalone [QuarticPureThree.py](QuarticPureThree.py) uses exact integer trial division, reconstructs the factorizations, and checks every unordered factor pair for `e=1,…,12`, including repeated prime factors. All 110 pairs were checked; only `e=1` passes in that finite range. It also checks the specific two-pair obstructions used above, and performs 980 exact integer tests of the closing inequalities, without floating-point square roots. The run exited 0 in 0.037 seconds. These samples do not substitute for the proof for arbitrary `e`.
 
-[QuarticPureThree.lean](QuarticPureThree.lean) checks the real-algebraic large-scale contradiction, the first-coefficient restriction `u=2`, the impossible scale `g²≥t`, and the integer exponent-gap-one contradiction `d|7`. Its hypotheses explicitly contain the corresponding square-root equations and 3-adically forced size bounds. The extraction of these hypotheses from the actual factor-pair predicate, the valuation argument (3)–(7), and the complete theorem about prime `A,B` are **written proofs here, not claimed as fully formalized in this module**. In particular this source is not an official proof of the whole H3 leaf.
+[QuarticPureThreeComplete.lean](QuarticPureThreeComplete.lean) proves the full equivalence above for every `e≥1`. Its theorem `pure_three_fourth_power_iff` uses the original predicate on all positive factor pairs of `4·(3^e)^4−1`, with no additional valuation or size assumptions. It derives the least prime divisor and the two positive even square roots from that predicate, then connects the following independently checked modules:
 
-The final source compiled with warnings treated as errors (exit 0, 68.566 seconds). A separate rooted expected-type guard for all four declarations and their `#print axioms` audit also exited 0 (24.814 seconds). Every report contains only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx`. These are local Lean results, not an upstream project-checker verdict.
+* [QuarticThreeValuation.lean](QuarticThreeValuation.lean) supplies the actual 3-adic data and the bound `g(x+y)≥2t²`.
+* [QuarticPureThree.lean](QuarticPureThree.lean) checks the coefficient restriction `u=2` and all three scale contradictions used for the lower factor.
+* [QuarticInertUpper.lean](QuarticInertUpper.lean) supplies the upper-factor prime theorem, specialized in the complete module to `t=3^e`.
 
-The Lean file uses `import Mathlib` only, with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From that pinned project, set `D` to the absolute source directory and check it with:
+The converse from two prime factors is also formalized. The complete source compiled with warnings treated as errors (exit 0, 30.781 seconds); a separate rooted expected-type guard and axiom audit exited 0 (18.002 seconds). Reports for all eleven public declarations use only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx`. The dependency chain ultimately imports only Mathlib and uses no admitted conjecture. This is a local Lean check, not an upstream project-checker verdict, and the general H3 leaf remains open.
+
+Use Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From that pinned Mathlib checkout, with its `lean` on `PATH`, set `D` to the absolute source directory and `B` to a fresh absolute build directory. This rebuilds all four companions in dependency order:
 
 ```sh
 D=/absolute/path/to/research
-lake env lean -DwarningAsError=true -R "$D" "$D/QuarticPureThree.lean"
+B=/absolute/path/to/private-build
+mkdir -p "$B"
+export LEAN_PATH="$B:$(lake env printenv LEAN_PATH)"
+for name in QuarticInertUpper QuarticThreeValuation \
+            QuarticPureThree QuarticPureThreeComplete
+do
+  lean -DwarningAsError=true -R "$D" -o "$B/$name.olean" "$D/$name.lean"
+done
 python "$D/QuarticPureThree.py"
+```
+
+On Windows, use `;` instead of `:` to separate `LEAN_PATH` entries. To independently check the final proposition, save the following as `PureThreeAudit.lean` in the private directory `B`, then run `lean -DwarningAsError=true -R "$B" "$B/PureThreeAudit.lean"` in the same environment:
+
+```lean
+import QuarticPureThreeComplete
+
+example : ∀ e : ℕ, 1≤e →
+    ((∀ a b : ℕ, 0<a → 0<b →
+      a*b=4*(3^e)^4-1 → IsSquare (a+b)) ↔
+      (2*(3^e)^2-1).Prime ∧ (2*(3^e)^2+1).Prime) :=
+  @_root_.QuarticPureThreeComplete.pure_three_fourth_power_iff
+
+#print axioms QuarticPureThreeComplete.pure_three_fourth_power_iff
 ```
