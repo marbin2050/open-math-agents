@@ -15,8 +15,10 @@ exactly when `n=5`. The exclusion of even `n` was already proved by
 This note records two partial results. The divisibility classifications at
 5 and 25 below are kernel-checked in [RecurrenceFive.lean](RecurrenceFive.lean),
 using the actual upstream sequence. The subsequent exact 2-adic valuation
-formula has the handwritten proof given here; a full Lean formalization of
-that formula is not claimed. Neither result settles the full conjecture.
+formula is also kernel-checked for every `j≥0` by
+[`RecurrenceTwoComplete.valuation`](RecurrenceTwoComplete.lean); its
+factorial-sum proof is explained below. Neither result settles the full
+conjecture.
 
 ## Checked divisibility at 5 and 25
 
@@ -169,15 +171,37 @@ positive-index classification is
              = 2ν₂(n)−3          if 4 | n.                    (n>0)
 
 This is a consequence for the named related sequence, not a separate
-claim to solve a Left to Solve problem.
+claim to solve a Left to Solve problem. This all-index statement about `f`
+is a mathematical consequence of the argument above; it is not separately
+formalized in the Lean companions.
+
+The separate [odd-prime note](RecurrencePrimeValuations.md) discusses
+further handwritten results and their literature status.
 
 ## Lean scope and regeneration
 
-The formal module is [RecurrenceFive.lean](RecurrenceFive.lean), SHA256
+The mod-5 and mod-25 module is [RecurrenceFive.lean](RecurrenceFive.lean), SHA256
 `FAE700C6848DE6C93796C05C8952DBDF75D6F59D1F3FF0D3B54174E956824E62`.
 It imports `OMAReductions.R_oeis_a056921_R1`, reuses the upstream `a`,
 and uses R1's proved helpers without invoking the statement's admitted
-`main`. Use Lean `v4.33.1` and pinned Mathlib revision
+`main`.
+
+The unconditional 2-adic proof uses these three modules:
+
+- [RecurrenceFactorial.lean](RecurrenceFactorial.lean) proves the integral
+  factorial sum and its reindexed expansion for the actual `a(8j+3)`.
+- [RecurrenceTwo.lean](RecurrenceTwo.lean) proves the factorial-sum valuation
+  from the centered-product identities.
+- [RecurrenceTwoComplete.lean](RecurrenceTwoComplete.lean) supplies those
+  identities and applies the expansion, proving without extra hypotheses:
+
+```lean
+theorem RecurrenceTwoComplete.valuation (j : ℕ) :
+    padicValNat 2 (OMA.S_oeis_a056921.a (8 * j + 3)) =
+      1 + 2 * padicValNat 2 (j + 1)
+```
+
+Use Lean `v4.33.1` and pinned Mathlib revision
 `0df444a360eaa60ab8c11dca51a86af692955474`, with the cache available and the
 official `OMAStatements.S_oeis_a056921` and
 `OMAReductions.R_oeis_a056921_R1` imports already built in Lake's environment.
@@ -187,12 +211,21 @@ project checkout:
 ```sh
 set -e
 D=/absolute/path/to/research
-lake env lean -R "$D" -DwarningAsError=true -o "$D/RecurrenceFive.olean" "$D/RecurrenceFive.lean"
+for M in RecurrenceFive RecurrenceFactorial RecurrenceTwo RecurrenceTwoComplete
+do
+  lake env sh -c 'export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"; exec lean -R "$1" -DwarningAsError=true -o "$1/$2.olean" "$1/$2.lean"' sh "$D" "$M"
+done
 lake env sh -c 'export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"; exec lean -DwarningAsError=true --stdin' sh "$D" <<'LEAN'
 import RecurrenceFive
+import RecurrenceTwoComplete
+example (j : ℕ) :
+    padicValNat 2 (OMA.S_oeis_a056921.a (8 * j + 3)) =
+      1 + 2 * padicValNat 2 (j + 1) :=
+  @_root_.RecurrenceTwoComplete.valuation j
 #print axioms RecurrenceFive.five_dvd_iff
 #print axioms RecurrenceFive.twenty_five_dvd_iff
 #print axioms RecurrenceFive.five_mul_dvd_iff
+#print axioms RecurrenceTwoComplete.valuation
 LEAN
 ```
 
@@ -201,5 +234,5 @@ R1 import paths while making the newly compiled companion available.
 The recorded source compilation and independent rooted type and axiom
 checks returned exit 0 with warnings treated as errors. The axiom reports
 contain only `propext`, `Classical.choice`, and `Quot.sound`, with no
-`sorryAx`. The 2-adic proof above remains a handwritten result, separately
-from that formal verification.
+`sorryAx`. The checked 2-adic statement concerns every index `8j+3` of the
+upstream `a`; the all-index A121965 consequence is distinguished above.
