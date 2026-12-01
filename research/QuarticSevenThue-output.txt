@@ -1,0 +1,26 @@
+PARI version = [2, 19, 1]
+Every initialization uses flag 1 (unconditional).
+i = 0; lambda*epsilon^i = [3, 1]; P = x^4 + 16*x^3 + 54*x^2 + 116*x + 74
+  monic Q = x^4 + 16*x^3 + 54*x^2 + 116*x + 74; leading coefficient c = 1
+  sign -1; direct = []; monic raw = []
+  sign 1; direct = [[-1, 0], [1, 0]]; monic raw = [[-1, 0], [1, 0]]
+    [a,b] = [-1, 0]; A = [3, 1]; [s,u,t,w] = [1, 1, 2, 2]
+    [a,b] = [1, 0]; A = [3, 1]; [s,u,t,w] = [1, 1, 2, 2]
+i = 1; lambda*epsilon^i = [11, 6]; P = 6*x^4 + 68*x^3 + 282*x^2 + 528*x + 367
+  monic Q = x^4 + 68*x^3 + 1692*x^2 + 19008*x + 79272; leading coefficient c = 6
+  sign -1; direct = []; monic raw = []
+  sign 1; direct = []; monic raw = []
+i = 2; lambda*epsilon^i = [52, 29]; P = 29*x^4 + 324*x^3 + 1356*x^2 + 2524*x + 1761
+  monic Q = x^4 + 324*x^3 + 39324*x^2 + 2122684*x + 42949029; leading coefficient c = 29
+  sign -1; direct = []; monic raw = []
+  sign 1; direct = []; monic raw = []
+i = 3; lambda*epsilon^i = [249, 139]; P = 139*x^4 + 1552*x^3 + 6498*x^2 + 12092*x + 8438
+  monic Q = x^4 + 1552*x^3 + 903222*x^2 + 233629532*x + 22661253122; leading coefficient c = 139
+  sign -1; direct = [[-3, 1], [3, -1]]; monic raw = [[-417, 1], [417, -1]]
+    [a,b] = [-3, 1]; A = [-4, 1]; [s,u,t,w] = [1, -1, 2, -2]
+    [a,b] = [3, -1]; A = [-4, 1]; [s,u,t,w] = [1, -1, 2, -2]
+  sign 1; direct = []; monic raw = []
+SUCCESS: all eight Thue equations exhausted; every candidate has t=2.
+
+PROCESS_EXIT = 0
+ELAPSED_SECONDS = 0.171282
