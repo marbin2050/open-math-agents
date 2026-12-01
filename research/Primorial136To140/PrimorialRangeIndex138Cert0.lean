@@ -1,0 +1,32 @@
+import PrimorialRangeTerminalPrimes
+
+/-! Bounded-memory ECPP certificate data; shared checker attribution is retained. -/
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+namespace PrimorialRange.Index138
+
+theorem ecpp_49 : Nat.Prime 0x4acab8e1da471523be88733f :=
+  PrimorialRange.ECPP.compact_sound 0x4acab8e1da471523be88733f 0x0 0x32e82db62efd915f72a60441 0xa899c11cbcffd6d9bddc9dc 0x183fa3d85562285f PrimorialRange.Certificate.prime_1747295329983801439 (by decide +kernel)
+
+theorem ecpp_48 : Nat.Prime 0x3a5dcbfff676657340702d5a74fbf :=
+  PrimorialRange.ECPP.compact_sound 0x3a5dcbfff676657340702d5a74fbf 0x0 0x1ac7913a5d28b1d31b94c48544d7f 0x35be2f203456e579744524072ea28 0x4acab8e1da471523be88733f ecpp_49 (by decide +kernel)
+
+theorem ecpp_47 : Nat.Prime 0x35772339bb7f6acd651b83fe1006a5a542b :=
+  PrimorialRange.ECPP.compact_sound 0x35772339bb7f6acd651b83fe1006a5a542b 0x0 0x2badcf484794ed9172e53e4de428553d7e9 0x12657c526fe092e8df1490b989739d5fe61 0x3a5dcbfff676657340702d5a74fbf ecpp_48 (by decide +kernel)
+
+theorem ecpp_46 : Nat.Prime 0x1656ac22a5b9140605aad2a57d00cf1df8287ed2dcd :=
+  PrimorialRange.ECPP.compact_sound 0x1656ac22a5b9140605aad2a57d00cf1df8287ed2dcd 0x0 0x29f32f3e5c2b841fef87a5adac33a6f16eaab1be18 0x507557b3a63fe5a0569b45b871e4911992e1eee908 0x35772339bb7f6acd651b83fe1006a5a542b ecpp_47 (by decide +kernel)
+
+theorem ecpp_45 : Nat.Prime 0x9af94a305db3fae9c75114108ae0fe6ee4107e6782d9 :=
+  PrimorialRange.ECPP.compact_sound 0x9af94a305db3fae9c75114108ae0fe6ee4107e6782d9 0x0 0x5a3f1d75279276d951ee02b05768d6f00bb0a148b327 0x302e93f715c9c41a332a9229c813612171fdf7fa3f4b 0x1656ac22a5b9140605aad2a57d00cf1df8287ed2dcd ecpp_46 (by decide +kernel)
+
+theorem ecpp_44 : Nat.Prime 0x18eab654feb22fe2c8a41f4c719ff5f2d88c175adc41cdca39 :=
+  PrimorialRange.ECPP.compact_sound 0x18eab654feb22fe2c8a41f4c719ff5f2d88c175adc41cdca39 0xff9f86a1d25b2256aeccf31b895aa7be27eec1f764d36b3e0 0x13b91b897aca9c5d06120368b6487996d5c40770f12fe3c208 0x12a092b8aa0a0560fa57053fb632a743a0a766605751374e76 0x9af94a305db3fae9c75114108ae0fe6ee4107e6782d9 ecpp_45 (by decide +kernel)
+
+theorem ecpp_43 : Nat.Prime 0x30cf413114df6818e0963d7b5a4eff821f6b661006ccec0a63ad0c1687 :=
+  PrimorialRange.ECPP.compact_sound 0x30cf413114df6818e0963d7b5a4eff821f6b661006ccec0a63ad0c1687 0x2a66048238bf25e1f3d26f66ded50113b7d1d1473f48af9e8aa0e87e73 0x19b4419683c9a7ee1f7016a0f46f219049fb6d8578ae534c341dde34b4 0x61f3319e91c09f552243b92130e10a7742733500d5476847fc578795e 0x18eab654feb22fe2c8a41f4c719ff5f2d88c175adc41cdca39 ecpp_44 (by decide +kernel)
+
+theorem ecpp_42 : Nat.Prime 0x39f61d6a48c94b9d8ab269027b3dcb9cdf2743dc748f15c655758f33d1f :=
+  PrimorialRange.ECPP.compact_sound 0x39f61d6a48c94b9d8ab269027b3dcb9cdf2743dc748f15c655758f33d1f 0x0 0xe4eb4be91d7bf7c7593b2c0b3bffb3cb2e98ae57348cebd9824baf7bf3 0x1fb0f8ad613e31c4722070f128315a514552f4e3f80f876ec8d984af668 0x30cf413114df6818e0963d7b5a4eff821f6b661006ccec0a63ad0c1687 ecpp_43 (by decide +kernel)
+
+end PrimorialRange.Index138
