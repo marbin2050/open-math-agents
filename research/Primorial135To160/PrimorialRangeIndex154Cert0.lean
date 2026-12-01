@@ -1,0 +1,21 @@
+import PrimorialRangeFastReplay
+import PrimorialRangeMoreTerminalPrimes
+
+/-! Bounded-memory ECPP certificate data; shared checker attribution is retained. -/
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+namespace PrimorialRange.Index154
+
+theorem ecpp_54 : Nat.Prime 0x2ab7cd68f9324792a69c473d4f29 :=
+  PrimorialRange.FastReplay.compact_sound 0x2ab7cd68f9324792a69c473d4f29 0x0 0xccc3c63efacbe57dcb9bd76faf4 0x74292064992a141fd61bb93d5c3 0xe4582dc2db1255f8d 0x1fa49827d508ccb87b6a47bba2ef 0x108c9cdb1b5df7524ad0aa79a7ed PrimorialRange.Certificate.prime_263263224856326791053 (by decide +kernel)
+
+theorem ecpp_53 : Nat.Prime 0x81a7de739c599b27d96c6b544ca217 :=
+  PrimorialRange.FastReplay.compact_sound 0x81a7de739c599b27d96c6b544ca217 0x0 0x31c78b069748f51cf68d4e04d775e 0x607f7675c8303b5e68964b59ad6d4 0x2ab7cd68f9324792a69c473d4f29 0x481bf0a4c51e1680561ea24e1e1f81 0x4ae5c39c80097d40c255429d2084ac ecpp_54 (by decide +kernel)
+
+theorem ecpp_52 : Nat.Prime 0x6a87911b6be95355ae6493625f542289d268819 :=
+  PrimorialRange.FastReplay.compact_sound 0x6a87911b6be95355ae6493625f542289d268819 0x0 0x1627c8fede9690f0dd810d7e3fec6f7e40aab6f 0x1f186ec02657f282c3e4e774d1a62f11bb8271b 0x81a7de739c599b27d96c6b544ca217 0x33d259aeec10ce927ed47900fc2f30e037ab954 0x2c070eb69e0f98f154571c419f801fbb4681a37 ecpp_53 (by decide +kernel)
+
+theorem ecpp_51 : Nat.Prime 0x111afec30073457668e7751e206ef4977ce0fbd3e56f9b :=
+  PrimorialRange.FastReplay.compact_sound 0x111afec30073457668e7751e206ef4977ce0fbd3e56f9b 0x111afec30073457668e7751e206ef4977ce0fbcaec8f9b 0xc0fa4098204d7e63320929a7ac264692ca0a60cbcc479 0xecafcd4d2c0595b70fd8647b35230f33237c7bfbc3c7c 0x6a87911b6be95355ae6493625f542289d268819 0xb6f0d4061d3418aa4c23cd0a6129bbf7e29376b910753 0x11b85b48065dff91eb7ed64e43f1c101acd8fde5bbcc5 ecpp_52 (by decide +kernel)
+
+end PrimorialRange.Index154

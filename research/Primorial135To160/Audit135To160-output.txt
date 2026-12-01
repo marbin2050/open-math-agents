@@ -1,0 +1,11 @@
+START Audit135To160
+'PrimorialRange.semiprime_135_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimorialRange.exact_values_135_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimorialRange.semiprime_136_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimorialRange.exact_values_136_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimorialRange.cover_by_prime_list' depends on axioms: [propext]
+'PrimorialRange.FastReplay.compact_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimorialRange.ECPP.rough_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimorialRange.Pocklington.pock_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+END Audit135To160 EXIT 0 SECONDS 53.782
